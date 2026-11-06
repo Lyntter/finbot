@@ -1,5 +1,3 @@
-# tests/test_aula1.py
-"""Aula 1 — configuração, fábrica de modelos e prompts."""
 import pytest
 
 from app.config.settings import MODELOS_PADRAO, Settings

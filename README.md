@@ -2,9 +2,19 @@
 
 Assistente educacional para aprender conceitos sobre investimentos no Brasil. Este projeto está sendo desenvolvido passo a passo como parte das aulas.
 
+## Links do projeto
+
+| O quê | Link |
+|---|---|
+| Chat publicado (Streamlit Cloud) | https://finbot-lyntter.streamlit.app |
+| API publicada (Render) | https://finbot-api-ltca.onrender.com |
+| Documentação da API | https://finbot-api-ltca.onrender.com/docs |
+
+No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta pode demorar cerca de 1 minuto.
+
 ## Etapa atual
 
-Na Aula 1, o projeto tem uma conversa inicial pelo terminal. O FinBot responde a perguntas gerais sobre investimentos e mantém o histórico durante a conversa.
+Na Aula 1, o projeto ganhou uma conversa inicial pelo terminal. Na Aula 2, o FinBot passou a ter uma API em FastAPI, uma tela de chat em Streamlit e o registro das conversas no Langfuse, com a API publicada no Render e o front no Streamlit Community Cloud.
 
 ## Requisitos
 
@@ -48,4 +58,4 @@ O arquivo `.env` contém chaves privadas e não deve ser enviado ao GitHub. O ar
 
 ## Próximas etapas
 
-Este projeto será ampliado nas aulas seguintes. O link do aplicativo publicado será acrescentado aqui quando ele estiver disponível.
+Este projeto será ampliado nas aulas seguintes. https://finbot-lyntter.streamlit.app

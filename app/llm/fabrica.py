@@ -1,11 +1,3 @@
-# app/llm/fabrica.py
-"""Fábrica de modelos: o resto do projeto pede "um modelo" e não sabe qual provedor é.
-
-Trocar Groq por Gemini ou Mistral = mudar LLM_PROVEDOR no .env.
-Todos devolvem um BaseChatModel do LangChain, com a mesma interface:
-    modelo.invoke(mensagens)       -> AIMessage
-    modelo.bind_tools([...])       -> modelo que sabe chamar ferramentas (Aula 4)
-"""
 from langchain_core.language_models import BaseChatModel
 
 from app.config.settings import settings

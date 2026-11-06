@@ -1,9 +1,3 @@
-# tests/conftest.py
-"""Peças falsas para testar SEM gastar chamadas de API (LLM, MongoDB e APIs de mercado).
-
-Por que testar com peças falsas? O LLM não é determinístico e custa tokens.
-Aqui testamos o NOSSO código: se o fluxo, as ferramentas e a memória funcionam.
-"""
 import json
 import os
 import sys
@@ -14,9 +8,9 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 for chave in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "API_URL"):
-    os.environ[chave] = ""  # testes nunca mandam nada para fora
+    os.environ[chave] = ""
 
-from app.llm import fabrica  # noqa: E402
+from app.llm import fabrica
 
 ARGS_PADRAO = {
     "indicadores_economicos": {},
@@ -28,13 +22,11 @@ ARGS_PADRAO = {
 
 
 class ModeloFalso:
-    """Imita um ChatModel: invoke() e bind_tools(). Anota quem foi chamado."""
-
     def __init__(self):
-        self.rota = "conversa"       # o que o roteador falso vai responder
-        self.ferramenta = None       # qual ferramenta o agente falso vai pedir
-        self.chamadas = []           # registro: "roteador", "revisor", "tool:cotacao_acao", "resposta"
-        self.vistas = []             # mensagens recebidas na última chamada
+        self.rota = "conversa"
+        self.ferramenta = None
+        self.chamadas = []
+        self.vistas = []
         self._ferramentas = []
 
     def bind_tools(self, ferramentas):
@@ -58,7 +50,7 @@ class ModeloFalso:
         if "revisa a resposta" in sistema:
             self._registrar("revisor", mensagens)
             return AIMessage(content=mensagens[-1].content.split("especialista:\n")[-1] + "\n_aviso_")
-        if "SUPERVISOR" in sistema:  # delega para cada especialista uma vez, depois encerra
+        if "SUPERVISOR" in sistema:
             self._registrar("supervisor", mensagens)
             ja = {m.name for m in mensagens if isinstance(m, AIMessage)}
             proximo = next((e for e in ("mercado", "conhecimento") if e not in ja), "fim")
@@ -69,7 +61,7 @@ class ModeloFalso:
 
         ultima_pergunta = max(i for i, m in enumerate(mensagens) if isinstance(m, HumanMessage))
         resultados = [m for m in mensagens[ultima_pergunta:] if isinstance(m, ToolMessage)]
-        if self._ferramentas and not resultados:  # ainda não usou ferramenta neste turno: pede uma
+        if self._ferramentas and not resultados:
             nome = dono.ferramenta if dono.ferramenta in self._ferramentas else self._ferramentas[0]
             args = ARGS_PADRAO.get(nome, {"consulta": mensagens[ultima_pergunta].content})
             self._registrar(f"tool:{nome}", mensagens)
@@ -82,7 +74,6 @@ class ModeloFalso:
 
 
 def get_json_falso(url, params=None):
-    """Imita as respostas documentadas do Banco Central e da brapi."""
     if "bcb.gov.br" in url:
         valores = {"432": "15.00", "4389": "14.90", "13522": "4.80"}
         return [{"data": "21/10/2026", "valor": valores[url.split("sgs.")[1].split("/")[0]]}]
@@ -105,7 +96,7 @@ def falso(monkeypatch):
     modelo = ModeloFalso()
     monkeypatch.setattr(fabrica, "criar_modelo", lambda temperatura=0.3: modelo)
 
-    try:  # Aula 3+: MongoDB em memória e checkpointer em memória
+    try:
         import mongomock
         from langgraph.checkpoint.memory import InMemorySaver
 
@@ -118,13 +109,13 @@ def falso(monkeypatch):
     except ImportError:
         pass
 
-    try:  # Aula 4+: APIs de mercado falsas
+    try:
         from app.tools import mercado
         monkeypatch.setattr(mercado, "get_json", get_json_falso)
     except ImportError:
         pass
 
-    try:  # Aula 5+: documentos já indexados
+    try:
         from app.rag.indexador import indexar
         indexar()
     except ImportError:
