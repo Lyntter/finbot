@@ -25,6 +25,9 @@ class Settings(BaseSettings):
 
     api_url: str = "http://127.0.0.1:8000"
 
+    mongo_url: str = "mongodb://localhost:27017"
+    mongo_banco: str = "finbot"
+
     @property
     def modelo(self) -> str:
         return self.llm_modelo or MODELOS_PADRAO[self.llm_provedor]
