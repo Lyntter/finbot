@@ -29,7 +29,32 @@ st.caption("Chat educacional sobre investimentos — não é recomendação de i
 if "sessao" not in st.session_state:
     st.session_state.sessao = str(uuid.uuid4())[:8]
     st.session_state.mensagens = []
-usuario = "aluno1"
+
+with st.sidebar:
+    usuario = st.text_input("Seu usuário", value="aluno1")
+
+    with st.expander("Meu perfil"):
+        perfil = api("GET", f"/usuarios/{usuario}/perfil")
+        with st.form("perfil"):
+            nome = st.text_input("Nome", perfil.get("nome", ""))
+            objetivo = st.text_input("Objetivo", perfil.get("objetivo", ""))
+            niveis = ["", "iniciante", "intermediário", "avançado"]
+            atual = perfil.get("experiencia", "")
+            experiencia = st.selectbox("Experiência", niveis, index=niveis.index(atual) if atual in niveis else 0)
+            if st.form_submit_button("Salvar perfil"):
+                api("PUT", f"/usuarios/{usuario}/perfil",
+                    json={"nome": nome, "objetivo": objetivo, "experiencia": experiencia})
+                st.success("Perfil salvo!")
+
+    if st.button("➕ Nova conversa", use_container_width=True):
+        st.session_state.sessao = str(uuid.uuid4())[:8]
+        st.session_state.mensagens = []
+
+    st.subheader("Conversas")
+    for c in api("GET", f"/usuarios/{usuario}/conversas"):
+        if st.button(c["titulo"], key=c["sessao"], use_container_width=True):
+            st.session_state.sessao = c["sessao"]
+            st.session_state.mensagens = api("GET", f"/sessoes/{c['sessao']}/mensagens")
 
 
 def mostrar(m: dict):
