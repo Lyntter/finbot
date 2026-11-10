@@ -27,7 +27,7 @@
 
 [data-testid="stMainBlockContainer"] {
     max-width: 1060px;
-    padding: 2rem 2.6rem 3rem;
+    padding: 3.4rem 2.6rem 3rem;
 }
 
 .finbot-header {
@@ -35,11 +35,13 @@
     align-items: center;
     gap: 14px;
     padding: 18px 22px;
-    margin-bottom: 22px;
+    margin: 0 0 12px;
     background: #202c33;
     border: 1px solid #2a3942;
     border-radius: 18px;
     box-shadow: 0 8px 28px #0002;
+    box-sizing: border-box;
+    overflow: visible;
 }
 
 .finbot-header img {
@@ -47,7 +49,7 @@
     height: 50px;
 }
 
-.finbot-header h1,
+.finbot-header-title,
 .finbot-brand strong {
     font-family: 'Russo One', sans-serif;
     font-weight: 400;
@@ -55,10 +57,10 @@
     color: #e9edef;
 }
 
-.finbot-header h1 {
+.finbot-header-title {
     font-size: 30px;
-    line-height: 1.2;
-    padding: 0;
+    line-height: 1.5;
+    padding: 2px 0;
     margin: 0 0 4px;
 }
 
@@ -252,19 +254,25 @@
 [data-testid="stChatMessage"] {
     background: #202c33;
     border: 1px solid #2a394260;
-    border-radius: 4px 16px 16px;
-    padding: 16px 18px;
+    border-radius: 16px !important;
+    padding: 14px 18px !important;
     margin: 0 auto 12px 0;
     max-width: 88%;
     width: fit-content;
     box-shadow: 0 2px 4px #0002;
     gap: 12px;
+    align-items: flex-start;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
 }
 
 [data-testid="stChatMessage"]:has(.finbot-user) {
     background: #005c4b;
     border-color: #08634f;
-    border-radius: 16px 4px 16px 16px;
+    border-radius: 16px !important;
+    padding: 10px 16px !important;
     margin-left: auto;
     margin-right: 0;
     max-width: 78%;
@@ -272,6 +280,12 @@
 
 [data-testid="stChatMessage"]:has(.finbot-user) [data-testid="stChatMessageAvatarUser"] {
     display: none;
+}
+
+[data-testid="stChatMessageContent"] {
+    margin: 0 !important;
+    min-width: 0;
+    overflow: visible;
 }
 
 [data-testid="stChatMessage"] p,
@@ -284,6 +298,20 @@
 
 [data-testid="stChatMessage"] p:last-child {
     margin-bottom: 0;
+}
+
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] > :first-child {
+    margin-top: 0;
+}
+
+[data-testid="stChatMessage"] [data-testid="stMarkdownContainer"] > :last-child {
+    margin-bottom: 0;
+}
+
+.finbot-user {
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
 }
 
 [data-testid="stChatMessage"] pre {
@@ -318,7 +346,7 @@
 
 @media (max-width: 640px) {
     [data-testid="stMainBlockContainer"] {
-        padding: 1rem .9rem 2rem;
+        padding: 3.2rem .9rem 2rem;
     }
 
     [data-testid="stBottomBlockContainer"] {
@@ -331,7 +359,7 @@
         gap: 11px;
     }
 
-    .finbot-header h1 {
+    .finbot-header-title {
         font-size: 26px;
     }
 
@@ -350,6 +378,6 @@
     [data-testid="stChatMessage"],
     [data-testid="stChatMessage"]:has(.finbot-user) {
         max-width: 96%;
-        padding: 13px;
+        padding: 12px 14px !important;
     }
 }

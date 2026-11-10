@@ -57,7 +57,7 @@ def mostrar(mensagem: dict):
     with st.chat_message(papel, avatar=AVATAR if papel == "assistant" else None):
         if papel == "user":
             texto = escape(mensagem["conteudo"]).replace("\n", "<br>")
-            st.markdown(f'<div class="finbot-user">{texto}</div>', unsafe_allow_html=True)
+            st.html(f'<div class="finbot-user">{texto}</div>')
         else:
             st.markdown(mensagem["conteudo"])
 
@@ -76,10 +76,9 @@ elif "sessao" not in st.session_state:
     nova_conversa()
 
 with st.sidebar:
-    st.markdown(
+    st.html(
         f'<div class="finbot-brand"><img src="{AVATAR}" alt="">'
         '<div><strong>FinBot</strong><small>EDUCAÇÃO FINANCEIRA</small></div></div>',
-        unsafe_allow_html=True,
     )
     st.markdown('<div class="finbot-section">SEU ESPAÇO</div>', unsafe_allow_html=True)
     st.text_input(
@@ -142,11 +141,11 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
 
-st.markdown(
+st.html(
     f'<div class="finbot-header"><img src="{AVATAR}" alt="Ícone financeiro do FinBot">'
-    '<div><h1>FinBot</h1><p>Seu chat para entender melhor os investimentos.</p></div>'
+    '<div><div class="finbot-header-title" role="heading" aria-level="1">FinBot</div>'
+    '<p>Seu chat para entender melhor os investimentos.</p></div>'
     '<span class="finbot-header-tag">EDUCAÇÃO FINANCEIRA</span></div>',
-    unsafe_allow_html=True,
 )
 
 if aviso := st.session_state.pop("aviso", None):
