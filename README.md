@@ -14,7 +14,7 @@ No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta
 
 ## Etapa atual
 
-Na Aula 1, o projeto ganhou uma conversa inicial pelo terminal. Na Aula 2, o FinBot passou a ter uma API em FastAPI, uma tela de chat em Streamlit e o registro das conversas no Langfuse, com a API publicada no Render e o front no Streamlit Community Cloud.
+Na Aula 3, o FinBot ganhou memória das conversas com LangGraph e MongoDB, perfil por usuário e prompts versionados no Langfuse. A API continua em FastAPI e a tela de chat em Streamlit.
 
 ## Requisitos
 
