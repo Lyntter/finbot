@@ -1,0 +1,355 @@
+@font-face {
+    font-family: 'Russo One';
+    src: url('data:font/ttf;base64,FONTE_RUSSO_ONE') format('truetype');
+    font-display: swap;
+}
+
+:root {
+    color-scheme: dark;
+    --finbot-green: #00a884;
+    --finbot-muted: #8696a0;
+}
+
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    background-color: #0b141a;
+}
+
+[data-testid="stMain"] {
+    background-image: radial-gradient(ellipse at 75% 15%, #00a88408, transparent 45%),
+        radial-gradient(#8696a012 .8px, transparent .8px);
+    background-size: auto, 24px 24px;
+}
+
+[data-testid="stHeader"] {
+    background: #0b141ae8;
+}
+
+[data-testid="stMainBlockContainer"] {
+    max-width: 1060px;
+    padding: 2rem 2.6rem 3rem;
+}
+
+.finbot-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    margin-bottom: 22px;
+    background: #202c33;
+    border: 1px solid #2a3942;
+    border-radius: 18px;
+    box-shadow: 0 8px 28px #0002;
+}
+
+.finbot-header img {
+    width: 50px;
+    height: 50px;
+}
+
+.finbot-header h1,
+.finbot-brand strong {
+    font-family: 'Russo One', sans-serif;
+    font-weight: 400;
+    letter-spacing: -.6px;
+    color: #e9edef;
+}
+
+.finbot-header h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    padding: 0;
+    margin: 0 0 4px;
+}
+
+.finbot-header p {
+    color: #aebac1;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.finbot-header-tag {
+    margin-left: auto;
+    font-size: 11px;
+    letter-spacing: .8px;
+    color: #7ee2b8;
+    background: #00a88414;
+    border: 1px solid #00a88438;
+    border-radius: 20px;
+    padding: 7px 12px;
+    white-space: nowrap;
+}
+
+[data-testid="stSidebar"] {
+    background: #111b21;
+    border-right: 1px solid #26343c;
+}
+
+[data-testid="stSidebarContent"] {
+    padding-top: .4rem;
+}
+
+.finbot-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 0 0 23px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #26343c;
+}
+
+.finbot-brand img {
+    width: 42px;
+    height: 42px;
+}
+
+.finbot-brand strong {
+    display: block;
+    font-size: 23px;
+    line-height: 1.4;
+}
+
+.finbot-brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+    color: #8696a0;
+}
+
+.finbot-section {
+    color: #8696a0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    margin: 22px 0 10px;
+}
+
+.finbot-sidebar-footer {
+    font-size: 11px;
+    line-height: 1.65;
+    color: #8696a0;
+    padding: 20px 0 8px;
+    margin-top: 18px;
+    border-top: 1px solid #26343c;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] {
+    border: 1px solid #2a3942;
+    border-radius: 12px;
+    background: #18252d;
+    overflow: hidden;
+}
+
+[data-testid="stSidebar"] [data-testid="stForm"] {
+    border: 0;
+    padding: 0;
+}
+
+[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p {
+    font-size: 12px;
+    color: #aebac1;
+}
+
+[data-testid="stSidebar"] [data-baseweb="input"],
+[data-testid="stSidebar"] [data-baseweb="select"] > div {
+    background: #202c33;
+    border-color: #2a3942;
+    border-radius: 9px;
+}
+
+[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
+    color: #8696a0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+[data-testid="stSidebar"] button[kind="primary"],
+[data-testid="stSidebar"] [data-testid="stFormSubmitButton"] button {
+    background: #00a884;
+    border: 1px solid #00a884;
+    color: #fff;
+    border-radius: 10px;
+    min-height: 42px;
+    font-weight: 600;
+}
+
+[data-testid="stSidebar"] button:hover {
+    border-color: #00a884;
+}
+
+[class*="st-key-conversa_"] button {
+    justify-content: flex-start;
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: #aebac1;
+    padding: 11px 12px;
+}
+
+[class*="st-key-conversa_"] button p {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+}
+
+[data-testid="stSidebar"] [class*="st-key-conversa_"] button[kind="primary"] {
+    background: #23343d;
+    border: 1px solid #2a454b;
+    border-left: 3px solid #00a884;
+    color: #e9edef;
+    font-weight: 400;
+}
+
+.finbot-welcome {
+    text-align: center;
+    padding: 48px 16px 20px;
+}
+
+.finbot-welcome img {
+    height: 76px;
+    width: 76px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 12px #00a8840a, 0 0 0 24px #00a88405;
+    border-radius: 50%;
+}
+
+.finbot-welcome h2 {
+    font-size: 25px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -.6px;
+    margin: 6px 0 10px;
+    padding: 0;
+}
+
+.finbot-welcome p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #8696a0;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+[class*="st-key-sugestao_"] button {
+    border: 1px solid #2a3942;
+    border-radius: 12px;
+    background: #18252de0;
+    color: #aebac1;
+    font-size: 12px;
+    padding: 14px 10px;
+    min-height: 58px;
+}
+
+[class*="st-key-sugestao_"] button:hover {
+    border-color: #00a884;
+    color: #e9edef;
+    background: #1d3439;
+}
+
+[data-testid="stChatMessage"] {
+    background: #202c33;
+    border: 1px solid #2a394260;
+    border-radius: 4px 16px 16px;
+    padding: 16px 18px;
+    margin: 0 auto 12px 0;
+    max-width: 88%;
+    width: fit-content;
+    box-shadow: 0 2px 4px #0002;
+    gap: 12px;
+}
+
+[data-testid="stChatMessage"]:has(.finbot-user) {
+    background: #005c4b;
+    border-color: #08634f;
+    border-radius: 16px 4px 16px 16px;
+    margin-left: auto;
+    margin-right: 0;
+    max-width: 78%;
+}
+
+[data-testid="stChatMessage"]:has(.finbot-user) [data-testid="stChatMessageAvatarUser"] {
+    display: none;
+}
+
+[data-testid="stChatMessage"] p,
+.finbot-user {
+    font-size: 14px;
+    line-height: 1.75;
+    color: #e9edef;
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stChatMessage"] p:last-child {
+    margin-bottom: 0;
+}
+
+[data-testid="stChatMessage"] pre {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+[data-testid="stBottom"] > div {
+    background: #0b141a;
+}
+
+[data-testid="stBottomBlockContainer"] {
+    max-width: 1060px;
+    padding: 12px 2.6rem 22px;
+}
+
+[data-testid="stChatInput"] {
+    background: #202c33;
+    border: 1px solid #2a3942;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px #0002;
+}
+
+[data-testid="stChatInput"] textarea {
+    color: #e9edef;
+    font-size: 14px;
+}
+
+[data-testid="stChatInputSubmitButton"] {
+    color: #00a884;
+}
+
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 1rem .9rem 2rem;
+    }
+
+    [data-testid="stBottomBlockContainer"] {
+        padding: 10px .9rem 16px;
+    }
+
+    .finbot-header {
+        padding: 15px;
+        margin-bottom: 12px;
+        gap: 11px;
+    }
+
+    .finbot-header h1 {
+        font-size: 26px;
+    }
+
+    .finbot-header-tag {
+        display: none;
+    }
+
+    .finbot-welcome {
+        padding: 36px 6px 18px;
+    }
+
+    .finbot-welcome h2 {
+        font-size: 22px;
+    }
+
+    [data-testid="stChatMessage"],
+    [data-testid="stChatMessage"]:has(.finbot-user) {
+        max-width: 96%;
+        padding: 13px;
+    }
+}
