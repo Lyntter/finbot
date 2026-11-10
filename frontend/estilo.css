@@ -288,6 +288,10 @@
     overflow: visible;
 }
 
+[data-testid="stChatMessage"]:not(:has(.finbot-user)) [data-testid="stChatMessageContent"] {
+    padding-bottom: 12px;
+}
+
 [data-testid="stChatMessage"] p,
 .finbot-user {
     font-size: 14px;
