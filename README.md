@@ -14,7 +14,7 @@ No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta
 
 ## Etapa atual
 
-Na Aula 3, o FinBot ganhou memória das conversas com LangGraph e MongoDB, perfil por usuário e prompts versionados no Langfuse. A API continua em FastAPI e a tela de chat em Streamlit.
+Na Aula 4, o FinBot passou a consultar taxas do Banco Central e dados de ações, fundos imobiliários e Tesouro Direto pela brapi. O agente usa ferramentas em um grafo com limite de chamadas, mantendo a memória no MongoDB e os prompts no Langfuse.
 
 ## Requisitos
 

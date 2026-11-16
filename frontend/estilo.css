@@ -71,18 +71,6 @@
     margin: 0;
 }
 
-.finbot-header-tag {
-    margin-left: auto;
-    font-size: 11px;
-    letter-spacing: .8px;
-    color: #7ee2b8;
-    background: #00a88414;
-    border: 1px solid #00a88438;
-    border-radius: 20px;
-    padding: 7px 12px;
-    white-space: nowrap;
-}
-
 [data-testid="stSidebar"] {
     background: #111b21;
     border-right: 1px solid #26343c;
@@ -110,13 +98,6 @@
     display: block;
     font-size: 23px;
     line-height: 1.4;
-}
-
-.finbot-brand small {
-    display: block;
-    font-size: 9px;
-    letter-spacing: 1.6px;
-    color: #8696a0;
 }
 
 .finbot-section {
@@ -365,10 +346,6 @@
 
     .finbot-header-title {
         font-size: 26px;
-    }
-
-    .finbot-header-tag {
-        display: none;
     }
 
     .finbot-welcome {

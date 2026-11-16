@@ -78,7 +78,7 @@ elif "sessao" not in st.session_state:
 with st.sidebar:
     st.html(
         f'<div class="finbot-brand"><img src="{AVATAR}" alt="">'
-        '<div><strong>FinBot</strong><small>EDUCAÇÃO FINANCEIRA</small></div></div>',
+        '<div><strong>FinBot</strong></div></div>',
     )
     st.markdown('<div class="finbot-section">SEU ESPAÇO</div>', unsafe_allow_html=True)
     st.text_input(
@@ -144,8 +144,7 @@ with st.sidebar:
 st.html(
     f'<div class="finbot-header"><img src="{AVATAR}" alt="Ícone financeiro do FinBot">'
     '<div><div class="finbot-header-title" role="heading" aria-level="1">FinBot</div>'
-    '<p>Seu chat para entender melhor os investimentos.</p></div>'
-    '<span class="finbot-header-tag">EDUCAÇÃO FINANCEIRA</span></div>',
+    '<p>Seu chat para entender melhor os investimentos.</p></div></div>',
 )
 
 if aviso := st.session_state.pop("aviso", None):
