@@ -14,7 +14,7 @@ No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta
 
 ## Etapa atual
 
-Na Aula 4, o FinBot passou a consultar taxas do Banco Central e dados de ações, fundos imobiliários e Tesouro Direto pela brapi. O agente usa ferramentas em um grafo com limite de chamadas, mantendo a memória no MongoDB e os prompts no Langfuse.
+Na Aula 5, o FinBot passou a buscar informações em textos sobre investimentos e PDFs da B3, citando os arquivos usados nas respostas. Os documentos são indexados no MongoDB e consultados pela ferramenta buscar_documentos, junto das ferramentas de mercado da Aula 4.
 
 ## Requisitos
 
