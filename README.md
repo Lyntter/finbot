@@ -14,7 +14,7 @@ No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta
 
 ## Etapa atual
 
-Na Aula 5, o FinBot passou a buscar informações em textos sobre investimentos e PDFs da B3, citando os arquivos usados nas respostas. Os documentos são indexados no MongoDB e consultados pela ferramenta buscar_documentos, junto das ferramentas de mercado da Aula 4.
+Na Aula 6, o FinBot virou um multiagente. Um roteador lê cada pergunta e escolhe um especialista: mercado (valores atuais, com as ferramentas da Aula 4), conhecimento (conceitos, com a busca nos documentos da Aula 5) ou conversa. Cada especialista tem seu próprio prompt no Langfuse, e o chat mostra embaixo da resposta qual agente respondeu, o motivo e as fontes. Também montamos o padrão Supervisor só para comparar com o roteador.
 
 ## Requisitos
 

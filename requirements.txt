@@ -13,3 +13,4 @@ requests>=2.32
 numpy>=1.26
 scikit-learn>=1.5
 pypdf>=5.0
+json_repair>=0.40

@@ -60,6 +60,10 @@ def mostrar(mensagem: dict):
             st.html(f'<div class="finbot-user">{texto}</div>')
         else:
             st.markdown(mensagem["conteudo"])
+            if mensagem.get("agente"):
+                motivo = f" · {mensagem['motivo']}" if mensagem.get("motivo") else ""
+                fontes = f" · fontes: {', '.join(mensagem['fontes'])}" if mensagem.get("fontes") else ""
+                st.caption(f"agente: **{mensagem['agente']}**{motivo}{fontes}")
 
 
 st.set_page_config(page_title="FinBot · Seu chat financeiro", page_icon="💲", initial_sidebar_state="expanded")
@@ -184,6 +188,7 @@ if pergunta := pergunta_digitada or pergunta_sugerida:
                 mensagem = {
                     "papel": "assistant", "conteudo": resposta["resposta"],
                     "agente": resposta.get("agente"), "fontes": resposta.get("fontes", []),
+                    "motivo": resposta.get("motivo", ""),
                 }
             except requests.RequestException:
                 mensagem = {

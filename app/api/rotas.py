@@ -36,3 +36,9 @@ def ver_perfil(usuario: str):
 @router.put("/usuarios/{usuario}/perfil")
 def salvar_perfil(usuario: str, perfil: Perfil):
     return chat.salvar_perfil(usuario, perfil.model_dump())
+
+
+@router.get("/grafo")
+def desenho_do_grafo():
+    from app.agents.grafo import montar_grafo
+    return {"mermaid": montar_grafo().get_graph(xray=True).draw_mermaid()}

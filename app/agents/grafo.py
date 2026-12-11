@@ -2,25 +2,74 @@ from functools import lru_cache
 from typing import Annotated, TypedDict
 
 from langchain_core.messages import AnyMessage, HumanMessage
+from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 
 from app.agents.base import criar_agente, fontes_do_turno
 from app.agents.chatbot import no_chatbot
-from app.llm.observabilidade import callbacks, rastrear
+from app.llm import fabrica
+from app.llm.observabilidade import callbacks, config_prompt, rastrear
+from app.prompts import catalogo
 from app.repository import checkpointer, conversas, perfis
 from app.tools.conhecimento import buscar_documentos
 from app.tools.mercado import FERRAMENTAS_MERCADO
 from app.utils.mensagens import conversa_limpa
+from app.utils.json_seguro import ler_json
 
 
 class EstadoChat(TypedDict, total=False):
     messages: Annotated[list[AnyMessage], add_messages]
     perfil: str
+    rota: str
+    motivo: str
+    fontes: list[str]
+
+
+def especialista(nome: str, nome_prompt: str, ferramentas: list):
+    agente = criar_agente(nome, nome_prompt, ferramentas)
+
+    def no(estado: EstadoChat) -> dict:
+        entrada = conversa_limpa(estado["messages"])
+        saida = agente.invoke({"messages": entrada, "perfil": estado.get("perfil", "")})
+        novas = saida["messages"][len(entrada):]
+        return {"messages": [AIMessage(content=novas[-1].content, name=nome)], "fontes": fontes_do_turno(novas)}
+
+    return no
+
+
+ROTAS = {
+    "mercado": especialista("mercado", "mercado", FERRAMENTAS_MERCADO),
+    "conhecimento": especialista("conhecimento", "conhecimento", [buscar_documentos]),
+    "conversa": no_chatbot,
+}
+
+
+def classificar(estado: EstadoChat) -> dict:
+    prompt = catalogo.obter("roteador")
+    mensagens = [SystemMessage(prompt.compile())] + conversa_limpa(estado["messages"], limite=4)
+    resposta = fabrica.criar_modelo(temperatura=0).invoke(mensagens, config=config_prompt(prompt))
+    decisao = ler_json(resposta.content)
+    rota = decisao.get("rota")
+    if rota not in ROTAS:
+        rota = "conversa"
+    return {"rota": rota, "motivo": decisao.get("motivo", "")}
+
+
+def escolher_rota(estado: EstadoChat) -> str:
+    return estado["rota"]
 
 
 def montar_grafo(memoria=None):
-    return criar_agente("finbot", "sistema", FERRAMENTAS_MERCADO + [buscar_documentos], checkpointer=memoria)
+    g = StateGraph(EstadoChat)
+    g.add_node("classificar", classificar)
+    for nome, no in ROTAS.items():
+        g.add_node(nome, no)
+    g.add_edge(START, "classificar")
+    g.add_conditional_edges("classificar", escolher_rota, list(ROTAS))
+    for nome in ROTAS:
+        g.add_edge(nome, END)
+    return g.compile(checkpointer=memoria)
 
 
 @lru_cache
@@ -31,15 +80,14 @@ def grafo():
 def executar(pergunta: str, sessao: str, usuario: str = "anonimo") -> dict:
     config = {"configurable": {"thread_id": sessao}, "callbacks": callbacks()}
     entrada = {"messages": [HumanMessage(pergunta)], "perfil": perfis.texto_perfil(usuario)}
-    entrada["passos"] = 0
+    entrada |= {"rota": "", "fontes": []}
     with rastrear(sessao, usuario):
         estado = grafo().invoke(entrada, config)
     conversas.registrar(sessao, usuario, pergunta)
 
     final = estado["messages"][-1]
-    ultima_pergunta = max(i for i, m in enumerate(estado["messages"]) if isinstance(m, HumanMessage))
-    fontes = fontes_do_turno(estado["messages"][ultima_pergunta:])
-    return {"resposta": final.content, "agente": "finbot", "fontes": fontes}
+    return {"resposta": final.content, "agente": estado["rota"], "fontes": estado.get("fontes", []),
+            "motivo": estado.get("motivo", "")}
 
 
 def historico(sessao: str) -> list[dict]:

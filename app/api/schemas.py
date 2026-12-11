@@ -11,6 +11,7 @@ class Resposta(BaseModel):
     resposta: str
     agente: str = "conversa"
     fontes: list[str] = []
+    motivo: str = ""
 
 
 class Mensagem(BaseModel):

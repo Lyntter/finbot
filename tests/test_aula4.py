@@ -22,8 +22,9 @@ def test_ferramenta_nao_quebra_se_api_falhar(falso, monkeypatch):
 
 def test_loop_pede_ferramenta_e_responde_com_o_dado(falso):
     falso.ferramenta = 'cotacao_acao'
+    falso.rota = 'mercado'
     saida = grafo.executar('Quanto está a PETR4?', sessao='m1')
-    assert falso.chamadas == ['tool:cotacao_acao', 'resposta']
+    assert falso.chamadas[:3] == ['roteador', 'tool:cotacao_acao', 'resposta']
     assert '38.45' in saida['resposta']
     assert saida['fontes'] == ['brapi.dev']
 
