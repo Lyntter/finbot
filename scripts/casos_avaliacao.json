@@ -1,0 +1,15 @@
+[
+  {"input": "Quanto está a Selic hoje?", "expected_output": "mercado"},
+  {"input": "Qual a cotação da PETR4?", "expected_output": "mercado"},
+  {"input": "Me mostra o dividend yield do MXRF11", "expected_output": "mercado"},
+  {"input": "O que é marcação a mercado no Tesouro Direto?", "expected_output": "conhecimento"},
+  {"input": "Como funciona a tabela regressiva do imposto de renda?", "expected_output": "conhecimento"},
+  {"input": "Qual a diferença entre FII de tijolo e de papel?", "expected_output": "conhecimento"},
+  {"input": "Quanto rendem 5 mil reais em 2 anos num CDB de 110% do CDI?", "expected_output": "simulador"},
+  {"input": "Simula 1000 reais por 6 meses", "expected_output": "simulador"},
+  {"input": "Oi, tudo bem?", "expected_output": "conversa"},
+  {"input": "Obrigado pela ajuda!", "expected_output": "conversa"},
+  {"input": "Qual a capital da França?", "expected_output": "conversa"},
+  {"input": "Meu nome é Ana e sou iniciante", "expected_output": "conversa"},
+  {"input": "Qual a Selic hoje e como funciona o IR do Tesouro Direto?", "expected_output": "mercado"}
+]

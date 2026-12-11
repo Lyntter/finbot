@@ -13,7 +13,7 @@ def publicar(forcar: bool = False) -> None:
     for nome in catalogo.nomes_locais():
         texto, remoto = catalogo.carregar(nome), catalogo.nome_langfuse(nome)
         try:
-            atual = lf.get_prompt(remoto, label="production", cache_ttl_seconds=0)
+            atual = lf.get_prompt(remoto, label="latest", cache_ttl_seconds=0)
             if not forcar or atual.prompt == texto:
                 print(f"=  {remoto}: já existe (versão {atual.version})")
                 continue

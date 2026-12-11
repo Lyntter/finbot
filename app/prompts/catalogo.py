@@ -38,7 +38,7 @@ def obter(nome: str):
     try:
         from app.llm.observabilidade import cliente_langfuse
         return cliente_langfuse().get_prompt(
-            nome_langfuse(nome), label="production", fallback=local, cache_ttl_seconds=60
+            nome_langfuse(nome), label=settings.langfuse_prompt_label, fallback=local, cache_ttl_seconds=60
         )
     except Exception as erro:
         print(f"[prompts] Langfuse indisponível ({erro}); usando {nome}.md")

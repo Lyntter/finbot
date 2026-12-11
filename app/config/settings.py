@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     langfuse_public_key: str | None = None
     langfuse_secret_key: SecretStr | None = None
     langfuse_host: str = "https://cloud.langfuse.com"
+    langfuse_prompt_label: str = "production"
 
     api_url: str = "http://127.0.0.1:8000"
 

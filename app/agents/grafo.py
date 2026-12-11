@@ -14,6 +14,7 @@ from app.prompts import catalogo
 from app.repository import checkpointer, conversas, perfis
 from app.tools.conhecimento import buscar_documentos
 from app.tools.mercado import FERRAMENTAS_MERCADO
+from app.tools.simulador import simular_investimento
 from app.utils.mensagens import conversa_limpa
 from app.utils.json_seguro import ler_json
 
@@ -41,6 +42,7 @@ def especialista(nome: str, nome_prompt: str, ferramentas: list):
 ROTAS = {
     "mercado": especialista("mercado", "mercado", FERRAMENTAS_MERCADO),
     "conhecimento": especialista("conhecimento", "conhecimento", [buscar_documentos]),
+    "simulador": especialista("simulador", "simulador", [simular_investimento]),
     "conversa": no_chatbot,
 }
 
@@ -60,6 +62,17 @@ def escolher_rota(estado: EstadoChat) -> str:
     return estado["rota"]
 
 
+def revisor(estado: EstadoChat) -> dict:
+    ultima = estado["messages"][-1]
+    pergunta = next(m.content for m in reversed(estado["messages"]) if isinstance(m, HumanMessage))
+    prompt = catalogo.obter("revisor")
+    resposta = fabrica.criar_modelo(temperatura=0).invoke(
+        [SystemMessage(prompt.compile()), HumanMessage(f"Pergunta: {pergunta}\n\nResposta do especialista:\n{ultima.content}")],
+        config=config_prompt(prompt),
+    )
+    return {"messages": [AIMessage(content=resposta.content, name=ultima.name, id=ultima.id)]}
+
+
 def montar_grafo(memoria=None):
     g = StateGraph(EstadoChat)
     g.add_node("classificar", classificar)
@@ -67,8 +80,11 @@ def montar_grafo(memoria=None):
         g.add_node(nome, no)
     g.add_edge(START, "classificar")
     g.add_conditional_edges("classificar", escolher_rota, list(ROTAS))
-    for nome in ROTAS:
-        g.add_edge(nome, END)
+    g.add_node("revisor", revisor)
+    for nome in ("mercado", "conhecimento", "simulador"):
+        g.add_edge(nome, "revisor")
+    g.add_edge("revisor", END)
+    g.add_edge("conversa", END)
     return g.compile(checkpointer=memoria)
 
 

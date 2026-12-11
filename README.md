@@ -14,7 +14,27 @@ No plano gratuito, a API "dorme" depois de um tempo sem uso: a primeira pergunta
 
 ## Etapa atual
 
-Na Aula 6, o FinBot virou um multiagente. Um roteador lê cada pergunta e escolhe um especialista: mercado (valores atuais, com as ferramentas da Aula 4), conhecimento (conceitos, com a busca nos documentos da Aula 5) ou conversa. Cada especialista tem seu próprio prompt no Langfuse, e o chat mostra embaixo da resposta qual agente respondeu, o motivo e as fontes. Também montamos o padrão Supervisor só para comparar com o roteador.
+Na Aula 7, fechamos o projeto. O FinBot ganhou um quarto especialista, o simulador, que calcula quanto um valor rende em CDB, Tesouro Selic e poupança já descontando o imposto. Quem faz a conta é o Python, com as taxas do dia do Banco Central; o LLM só entende a pergunta e explica o resultado. Também entrou um revisor: toda resposta de mercado, conhecimento ou simulador passa por ele antes de chegar ao usuário, para tirar recomendação de compra ou venda, arrumar a citação das fontes e deixar um único aviso no final. A conversa vai direto, sem revisor.
+
+Para medir se o FinBot funciona, criamos uma avaliação (`python -m scripts.avaliar`) que roda uma lista de perguntas e dá duas notas: se o roteador escolheu o especialista certo e uma nota de 0 a 1 dada por outro LLM (o juiz). No meu computador os prompts usam o rótulo `latest` do Langfuse, e no Render continuam com `production`, assim dá para testar uma versão nova sem mexer no app no ar.
+
+## Resultado da avaliação
+
+Rodadas feitas em 11/12/2026, com o Langfuse ativo (cada rodada fica salva como experimento `finbot-roteamento`):
+
+| Rodada | Roteador | Nota média do juiz |
+|---|---|---|
+| Versão A: 10 casos do roteiro | 10/10 | 0,89 |
+| Versão B: roteador sem a linha do simulador (teste de regressão, só no `latest`) | 8/10 | 0,95 |
+| Com a minha melhoria: 13 casos | 13/13 | 0,87 |
+
+Na versão B, as duas perguntas de simulação foram parar em mercado e em conhecimento, e o LLM fez a conta de cabeça, sem descontar o imposto. Mesmo assim o juiz deu notas altas para essas respostas: quem pegou o problema foi a nota do roteador. Depois do teste, a versão boa do roteador foi publicada de novo.
+
+## Melhoria escolhida
+
+Escolhi o Desafio 1 da Aula 7: acrescentei à avaliação três casos que representam problemas que já tínhamos visto nas aulas anteriores ("Qual a capital da França?", "Meu nome é Ana e sou iniciante" e a pergunta composta "Qual a Selic hoje e como funciona o IR do Tesouro Direto?"). Escolhi essa porque é pequena e mexe só no que esta aula criou: uma avaliação que só tem casos fáceis dá uma falsa segurança.
+
+O que aconteceu: a capital da França foi para conversa e o FinBot recusou, então nessa rodada o roteador acertou. O caso da Ana também foi para conversa. Na pergunta composta o roteador escolheu mercado, que é o esperado, mas a resposta trouxe só a Selic e disse que não responde a parte do imposto. O juiz deu 0,5 para essa resposta. É o caso que mostra por que existem os dois avaliadores: a rota estava certa, e só o juiz percebeu que a resposta ficou pela metade.
 
 ## Requisitos
 
