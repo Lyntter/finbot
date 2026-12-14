@@ -78,4 +78,4 @@ O arquivo `.env` contém chaves privadas e não deve ser enviado ao GitHub. O ar
 
 ## Próximas etapas
 
-Este projeto será ampliado nas aulas seguintes. https://finbot-lyntter.streamlit.app
+A Aula 7 foi a última do projeto. Se eu continuar o FinBot, as próximas ideias da lista da professora seriam o 👍/👎 no chat enviado como nota para o Langfuse e mostrar a resposta aparecendo aos poucos (streaming).
